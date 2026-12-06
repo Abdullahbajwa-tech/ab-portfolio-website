@@ -83,7 +83,7 @@
 
     if (/\b(hire|contact|contect|email|mail|linkedin|reach|book|price|cost|quote|kaam|rabta|details?)\b/.test(q)) {
       return {
-        reply: "You can reach **Abdullah Bajwa** directly via:\n• **Email:** abdullahbajwa4090@gmail.com\n• **LinkedIn:** https://www.linkedin.com/in/abdullah-bajwa-641786382/\n\nOr click **Hire me** on the website — he replies within 1 business day!"
+        reply: "You can reach **Abdullah Bajwa** directly via:\n• **Email:** abdullahbajwa4090@gmail.com\n• **LinkedIn:** https://www.linkedin.com/in/abdullah-bajwa-dev/\n\nOr click **Hire me** on the website — he replies within 1 business day!"
       };
     }
 
