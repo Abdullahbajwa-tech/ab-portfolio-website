@@ -3,7 +3,7 @@ const DEFAULT_CONFIG = {
   subtitle: 'Skills, experience & projects',
   greeting: "Hi! I'm **Abdullah Bajwa's AI Assistant**. Ask me about his **skills**, **work experience**, **AI/web/app projects**, or **contact details**!",
   email: 'abdullahbajwa4090@gmail.com',
-  linkedin: 'https://www.linkedin.com/in/abdullah-bajwa-641786382/',
+  linkedin: 'https://www.linkedin.com/in/abdullah-bajwa-dev/',
   skills: [
     'Web Development (HTML/CSS/JS, Next.js, Framer, SEO)',
     'App Development (Native iOS apps & games)',
