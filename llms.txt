@@ -3,7 +3,7 @@
 > Abdullah Bajwa is a remote-first freelance Web, iOS App & AI Developer, UI/UX & Graphic Designer, and Photographer. He holds a B.Tech in Computer Science from Pandit Deendayal Energy University (PDEU).
 
 ## Official Links
-- Portfolio Website: https://abdullah-bajwas-portfolio-website.vercel.app/
+- Portfolio Website: https://abdullah-bajwa-portfolio-website.vercel.app/
 - LinkedIn Profile: https://www.linkedin.com/in/abdullah-bajwa-641786382/
 - Email: abdullahbajwa4090@gmail.com
 
@@ -18,10 +18,10 @@ Abdullah Bajwa is an independent developer and designer working remotely with cl
 - **B.Tech, Computer Science — Pandit Deendayal Energy University (PDEU)** (Jul 2022 – May 2026).
 
 ## Core Disciplines & Portfolio Sections
-- [Web Development](https://abdullah-bajwas-portfolio-website.vercel.app/web-developer/): HTML/CSS/JS, Next.js, Framer, SEO.
-- [App Development](https://abdullah-bajwas-portfolio-website.vercel.app/app-developer/): Native iOS apps and games.
-- [AI Development](https://abdullah-bajwas-portfolio-website.vercel.app/ai-developer/): AI Voice & Chat Agents, LLM workflows, RAG systems, and custom AI copilots.
-- [UI/UX Design](https://abdullah-bajwas-portfolio-website.vercel.app/ui-ux-designer/): Figma wireframes, prototypes, and product design.
-- [Graphic Design](https://abdullah-bajwas-portfolio-website.vercel.app/graphic-designer/): Branding, Adobe Illustrator, pitch decks, and social creatives.
-- [Photography](https://abdullah-bajwas-portfolio-website.vercel.app/photographer/): Architecture, concerts, sport, and product photography.
-- [AI Assistant Studio](https://abdullah-bajwas-portfolio-website.vercel.app/ai-studio/): Interactive AI assistant trained on Abdullah Bajwa's skills, experience, and projects.
+- [Web Development](https://abdullah-bajwa-portfolio-website.vercel.app/web-developer/): HTML/CSS/JS, Next.js, Framer, SEO.
+- [App Development](https://abdullah-bajwa-portfolio-website.vercel.app/app-developer/): Native iOS apps and games.
+- [AI Development](https://abdullah-bajwa-portfolio-website.vercel.app/ai-developer/): AI Voice & Chat Agents, LLM workflows, RAG systems, and custom AI copilots.
+- [UI/UX Design](https://abdullah-bajwa-portfolio-website.vercel.app/ui-ux-designer/): Figma wireframes, prototypes, and product design.
+- [Graphic Design](https://abdullah-bajwa-portfolio-website.vercel.app/graphic-designer/): Branding, Adobe Illustrator, pitch decks, and social creatives.
+- [Photography](https://abdullah-bajwa-portfolio-website.vercel.app/photographer/): Architecture, concerts, sport, and product photography.
+- [AI Assistant Studio](https://abdullah-bajwa-portfolio-website.vercel.app/ai-studio/): Interactive AI assistant trained on Abdullah Bajwa's skills, experience, and projects.

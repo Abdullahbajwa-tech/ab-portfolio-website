@@ -281,11 +281,15 @@
 
       let result = null;
       try {
+        const ctrl = new AbortController();
+        const timer = setTimeout(() => ctrl.abort(), 8000);
         const res = await fetch(`${AI_API_BASE}/api/chat/`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
+          signal: ctrl.signal,
           body: JSON.stringify({ messages: HISTORY.slice(-10).map(({ role, content }) => ({ role, content })) })
         });
+        clearTimeout(timer);
         if (res.ok) {
           const data = await res.json();
           if (data && data.reply) result = { reply: data.reply, action: data.action || null };

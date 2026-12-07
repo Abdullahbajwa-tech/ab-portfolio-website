@@ -153,8 +153,11 @@ module.exports = async function handler(req, res) {
 
   const cfg = await loadConfig();
   const sysPrompt = buildSystemPrompt(cfg);
-  const body = typeof req.body === 'string' ? JSON.parse(req.body || '{}') : (req.body || {});
-  const messages = Array.isArray(body.messages) ? body.messages.slice(-12) : [];
+  let body = {};
+  try {
+    body = typeof req.body === 'string' ? JSON.parse(req.body || '{}') : (req.body || {});
+  } catch (e) { body = {}; }
+  const messages = Array.isArray(body.messages) ? body.messages.slice(-10) : [];
   const lastUser = [...messages].reverse().find(m => m.role === 'user')?.content || '';
 
   // Handle open-section confirmation deterministically before LLM
@@ -171,10 +174,11 @@ module.exports = async function handler(req, res) {
           'Authorization': `Bearer ${process.env.GROQ_API_KEY}`,
           'Content-Type': 'application/json'
         },
+        signal: AbortSignal.timeout(5000),
         body: JSON.stringify({
-          model: 'llama-3.3-70b-versatile',
+          model: 'llama-3.1-8b-instant',
           temperature: 0.5,
-          max_tokens: 450,
+          max_tokens: 380,
           messages: [{ role: 'system', content: sysPrompt }, ...messages]
         })
       });
@@ -195,9 +199,15 @@ module.exports = async function handler(req, res) {
       const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(process.env.GEMINI_API_KEY)}`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
+        signal: AbortSignal.timeout(6000),
         body: JSON.stringify({
           systemInstruction: { parts: [{ text: sysPrompt }] },
-          contents
+          contents,
+          generationConfig: {
+            temperature: 0.5,
+            maxOutputTokens: 380,
+            thinkingConfig: { thinkingBudget: 0 }
+          }
         })
       });
       if (r.ok) {

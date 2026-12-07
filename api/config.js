@@ -3,7 +3,7 @@ const DEFAULT_CONFIG = {
   subtitle: 'Skills, experience & projects',
   greeting: "Hi! I'm **Abdullah Bajwa's AI Assistant**. Ask me about his **skills**, **work experience**, **AI/web/app projects**, or **contact details**!",
   email: 'abdullahbajwa4090@gmail.com',
-  linkedin: 'https://www.linkedin.com/in/abdullah-bajwa-dev/',
+  linkedin: 'https://www.linkedin.com/in/abdullah-bajwa-641786382/',
   skills: [
     'Web Development (HTML/CSS/JS, Next.js, Framer, SEO)',
     'App Development (Native iOS apps & games)',
@@ -24,24 +24,32 @@ const DEFAULT_CONFIG = {
 };
 
 const REDIS_KEY = 'abdullah_ai_config_v1';
+let _cfgCache = null;
+let _cfgCacheAt = 0;
 
 async function loadConfig() {
+  if (_cfgCache && Date.now() - _cfgCacheAt < 60000) return _cfgCache;
   const url = process.env.UPSTASH_REDIS_REST_URL;
   const token = process.env.UPSTASH_REDIS_REST_TOKEN;
   if (url && token) {
     try {
       const r = await fetch(`${url}/get/${REDIS_KEY}`, {
-        headers: { Authorization: `Bearer ${token}` }
+        headers: { Authorization: `Bearer ${token}` },
+        signal: AbortSignal.timeout(2500)
       });
       if (r.ok) {
         const data = await r.json();
         if (data && data.result) {
           const parsed = typeof data.result === 'string' ? JSON.parse(data.result) : data.result;
-          return { ...DEFAULT_CONFIG, ...parsed };
+          _cfgCache = { ...DEFAULT_CONFIG, ...parsed };
+          _cfgCacheAt = Date.now();
+          return _cfgCache;
         }
       }
     } catch (e) {}
   }
+  _cfgCache = DEFAULT_CONFIG;
+  _cfgCacheAt = Date.now();
   return DEFAULT_CONFIG;
 }
 
