@@ -4,7 +4,7 @@ Official portfolio of **Abdullah Bajwa** — Freelance Web Developer, iOS App De
 
 - **Live Portfolio:** https://abdullah-bajwa-portfolio-website.vercel.app/
 - **LinkedIn:** https://www.linkedin.com/in/abdullah-bajwa-dev/
-- **GitHub:** https://github.com/AbdullahBajwa787
+- **GitHub:** https://github.com/Abdullahbajwa-tech
 - **Email:** abdullahbajwa4090@gmail.com
 
 ## Services & Sections
